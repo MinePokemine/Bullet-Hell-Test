@@ -1,0 +1,2 @@
+class_name PlayerCollider
+extends Area2D
