@@ -32,8 +32,9 @@ func colliderEntered(area : Area2D) -> void:
 		pass
 	if (area is HazardCollider):
 		var hazard: HazardCollider = area as HazardCollider;
-		health = max(0, health - hazard.damage)
+		health -= hazard.damage
 		if (health <= 0):
+			health = 0;
 			die(hazard)
 			
 func _process(Δt : float) -> void:
