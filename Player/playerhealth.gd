@@ -36,7 +36,7 @@ func colliderEntered(area : Area2D) -> void:
 		if (health <= 0):
 			die(hazard)
 			
-func _process(delta : float) -> void:
+func _process(Δt : float) -> void:
 	print(health)
 		
 		

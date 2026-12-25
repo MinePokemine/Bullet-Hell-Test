@@ -12,7 +12,7 @@ var velD: float = 0
 
 var dead : bool = false
 
-func _process(delta: float) -> void:
+func _process(Δt: float) -> void:
 	if (dead):
 		return
 	
@@ -21,10 +21,10 @@ func _process(delta: float) -> void:
 	if (Input.is_action_pressed("Up"   )): velU = min(1, velU + accel + decel);
 	if (Input.is_action_pressed("Down" )): velD = min(1, velD + accel + decel);
 	
-	position += Vector2.LEFT  * speed * velL * delta;
-	position += Vector2.RIGHT * speed * velR * delta;
-	position += Vector2.UP    * speed * velU * delta;
-	position += Vector2.DOWN  * speed * velD * delta;
+	position += Vector2.LEFT  * speed * velL * Δt;
+	position += Vector2.RIGHT * speed * velR * Δt;
+	position += Vector2.UP    * speed * velU * Δt;
+	position += Vector2.DOWN  * speed * velD * Δt;
 	
 	velL = max(0, velL - decel);
 	velR = max(0, velR - decel);
