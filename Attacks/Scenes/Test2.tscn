@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://dt2434lf832qm"]
 
 [ext_resource type="Texture2D" uid="uid://bm1vb71yu5pxy" path="res://icon.svg" id="1_1d8uf"]
+[ext_resource type="Script" uid="uid://bpcreiakuguqc" path="res://Attacks/Scripts/destruct.gd" id="2_mu0h1"]
 
 [node name="Test" type="Node2D" unique_id=1057615370]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600276774]
 position = Vector2(210, 106)
 texture = ExtResource("1_1d8uf")
+
+[node name="Destruct" type="Timer" parent="." unique_id=822880470 node_paths=PackedStringArray("toDestruct")]
+wait_time = 0.8
+autostart = true
+script = ExtResource("2_mu0h1")
+toDestruct = NodePath("../Sprite2D")
+metadata/_custom_type_script = "uid://bpcreiakuguqc"
