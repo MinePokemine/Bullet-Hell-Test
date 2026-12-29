@@ -6,4 +6,4 @@ extends Resource
 @export var difficulty : float
 
 @export_category("Level")
-@export var events : Array[EventTiming]
+@export var events : Array[AttackTiming]

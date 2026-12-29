@@ -1,4 +1,4 @@
-class_name Event
+class_name Attack
 extends Resource
 
 var object : PackedScene
