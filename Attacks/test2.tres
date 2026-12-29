@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SceneAttack" format=3 uid="uid://ck07lelmdkt88"]
+
+[ext_resource type="Script" uid="uid://b7h54kynsrh8" path="res://Attacks/Types/sceneattack.gd" id="1_cshgc"]
+[ext_resource type="PackedScene" uid="uid://dt2434lf832qm" path="res://Attacks/Scenes/Test2.tscn" id="1_qlwur"]
+
+[resource]
+script = ExtResource("1_cshgc")
+scene = ExtResource("1_qlwur")
+metadata/_custom_type_script = "uid://b7h54kynsrh8"

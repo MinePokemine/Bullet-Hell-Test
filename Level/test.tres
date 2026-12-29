@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://diru3ycl3qoqy"]
+
+[ext_resource type="Script" uid="uid://badb3rfbilemm" path="res://Attacks/Types/attack.gd" id="1_2foft"]
+[ext_resource type="Resource" uid="uid://db6hkyljbhy0v" path="res://Attacks/test1.tres" id="2_ciedk"]
+[ext_resource type="Script" uid="uid://d4kx7qlgqypvq" path="res://Level/level.gd" id="2_mw1mq"]
+[ext_resource type="Resource" uid="uid://ck07lelmdkt88" path="res://Attacks/test2.tres" id="3_ij8nw"]
+
+[resource]
+script = ExtResource("2_mw1mq")
+name = "Test Level"
+attacks = Array[ExtResource("1_2foft")]([ExtResource("2_ciedk"), ExtResource("3_ij8nw")])
+tickLength = 1.0
+metadata/_custom_type_script = "uid://d4kx7qlgqypvq"

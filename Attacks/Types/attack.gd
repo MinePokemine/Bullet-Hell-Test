@@ -2,4 +2,4 @@
 class_name Attack
 extends Resource
 
-@abstract func run()
+@abstract func run(attacker : LevelAttacker)
