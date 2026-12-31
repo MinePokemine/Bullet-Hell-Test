@@ -1,6 +1,8 @@
 class_name PlayerController
 extends Node2D
 
+@export var level : LevelManager
+
 @export var speed : float
 @export var accel : float
 @export var decel : float

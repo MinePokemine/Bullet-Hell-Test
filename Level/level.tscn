@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://detdclg8w5skv"]
 
-[node name="Node2D" type="Node2D" unique_id=895465173]
+[ext_resource type="Script" uid="uid://1m6gdvkgk84n" path="res://Level/manager.gd" id="1_qmtf6"]
+[ext_resource type="Resource" uid="uid://diru3ycl3qoqy" path="res://Level/test.tres" id="2_52x1o"]
+[ext_resource type="PackedScene" uid="uid://betx0lhpgtepb" path="res://Player/player.tscn" id="2_uawph"]
+
+[node name="Level" type="Node2D" unique_id=895465173 node_paths=PackedStringArray("player")]
+script = ExtResource("1_qmtf6")
+level = ExtResource("2_52x1o")
+player = NodePath("Player")
+
+[node name="Player" parent="." unique_id=923727438 node_paths=PackedStringArray("level") instance=ExtResource("2_uawph")]
+level = NodePath("..")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1023837691]
