@@ -1,12 +1,16 @@
-class_name LevelAttacker
+class_name LevelManager
 extends Node2D
 
 @export var level : Level
+@export var player : PlayerController
 var t : float
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	if (player == null):
+		var children = get_children()
+		for child in children: if child is PlayerController:
+			player = child;
+			break;
 
 func _process(Δt: float) -> void:
 	t += Δt;
