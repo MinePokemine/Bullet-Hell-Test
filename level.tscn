@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj835ay0es2f7"]
 
-[ext_resource type="Script" uid="uid://1m6gdvkgk84n" path="res://Level/attacker.gd" id="1_u52ul"]
+[ext_resource type="Script" uid="uid://1m6gdvkgk84n" path="res://Level/manager.gd" id="1_u52ul"]
 [ext_resource type="Resource" uid="uid://diru3ycl3qoqy" path="res://Level/test.tres" id="2_vonw3"]
 [ext_resource type="PackedScene" uid="uid://betx0lhpgtepb" path="res://Player/player.tscn" id="3_oi3di"]
 
