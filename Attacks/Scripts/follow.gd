@@ -3,75 +3,32 @@ class_name Follower
 extends Node2D
 
 # -- Exported Variables --
-var attack : AttackScene
-var targetType : TargetType:
+@export var attack : AttackScene
+@export_group("Target Settings")
+@export var targetType : TargetType:
 	set(value):
 		notify_property_list_changed();
 		targetType = value;
+@export var 物targetNode : Node2D:
+	get: return targetNode;
+	set(value): targetNode = value;
 var targetNode : Node2D
-var moveSpeed : float
+@export var 置targetPosition : Vector2:
+	get: return targetPosition;
+	set(value): targetPosition = value;
 var targetPosition : Vector2
 
-func _get_property_list() -> Array[Dictionary]:
-	var properties : Array = [];
-	
-	properties.append({
-		"name": "attack",
-		"type": TYPE_OBJECT,
-		"usage": PROPERTY_USAGE_DEFAULT,
-		"hint": PROPERTY_HINT_NODE_TYPE,
-		"hint_string": AttackScene
-	})
-	
-	# - Movement Properties
-	properties.append({
-		"name": "Movement Properties",
-		"type": TYPE_NIL,
-		"usage": PROPERTY_USAGE_GROUP,
-		"hint_string": "move"
-	})
-	properties.append({
-		"name": "moveSpeed",
-		"type": TYPE_FLOAT,
-		"usage": PROPERTY_USAGE_DEFAULT,
-	})
-	
-	# - Target Settings
-	properties.append({
-		"name": "Target Settings",
-		"type": TYPE_NIL,
-		"usage": PROPERTY_USAGE_GROUP,
-		"hint_string": "target"
-	})
-	properties.append({
-		"name": "targetType",
-		"type": TYPE_INT,
-		"hint": PROPERTY_HINT_ENUM,
-		"hint_string": ",".join(TargetType.keys()),
-		"usage": PROPERTY_USAGE_DEFAULT
-	})
-	# targetType == TargetType.NONE
-	var noneUsage = PROPERTY_USAGE_DEFAULT if (targetType == TargetType.NONE) else PROPERTY_USAGE_STORAGE;
-	# targetType == TargetType.NODE
-	var nodeUsage = PROPERTY_USAGE_DEFAULT if (targetType == TargetType.NODE) else PROPERTY_USAGE_STORAGE;
-	properties.append({
-		"name": "targetNode",
-		"type": TYPE_OBJECT,
-		"hint": PROPERTY_HINT_NODE_TYPE,
-		"hint_string": "Node2D",
-		"usage": nodeUsage
-	})
-	# targetType == TargetType.POSITION
-	var posUsage = PROPERTY_USAGE_DEFAULT if (targetType == TargetType.POSITION) else PROPERTY_USAGE_STORAGE;
-	properties.append({
-		"name": "targetPosition",
-		"type": TYPE_VECTOR2,
-		"usage": posUsage
-	})
-	# targetType == TargetType.PLAYER
-	var plrUsage = PROPERTY_USAGE_DEFAULT if (targetType == TargetType.PLAYER) else PROPERTY_USAGE_STORAGE;
-	
-	return properties;
+@export_group("Movement Properties")
+@export var moveSpeed : float
+
+func _validate_property(property: Dictionary) -> void:
+	if (typePrefixes.values().has(property.name.split("")[0])):
+		if (typePrefixes[targetType] != property.name.split("")[0]):
+			property.usage = PROPERTY_USAGE_STORAGE
+		else:
+			print(property.name)
+			property.name = "".join(property.name.split("").slice(1))
+			print(property.name)
 
 # -- Runtime Variables --
 var goal : Vector2
@@ -96,3 +53,4 @@ func _process(delta: float) -> void:
 	
 
 enum TargetType {NONE, NODE, POSITION, PLAYER}
+var typePrefixes: Dictionary[TargetType, String] = {TargetType.NONE: "無", TargetType.NODE: "物", TargetType.POSITION: "置", TargetType.PLAYER: "人"}
