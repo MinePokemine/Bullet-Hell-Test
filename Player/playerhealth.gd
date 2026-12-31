@@ -38,7 +38,8 @@ func colliderEntered(area : Area2D) -> void:
 			die(hazard)
 			
 func _process(Δt : float) -> void:
-	print(health)
+	#print(health);
+	health = health;
 		
 		
 func die(killer : Area2D):

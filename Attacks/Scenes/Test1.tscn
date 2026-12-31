@@ -1,18 +1,28 @@
 [gd_scene format=3 uid="uid://c1s35a570qb6t"]
 
+[ext_resource type="Script" uid="uid://pql80px1ov5i" path="res://Attacks/Scenes/attackscene.gd" id="1_2emlh"]
 [ext_resource type="Texture2D" uid="uid://bm1vb71yu5pxy" path="res://icon.svg" id="1_ynvv1"]
 [ext_resource type="Script" uid="uid://bpcreiakuguqc" path="res://Attacks/Scripts/destruct.gd" id="2_ki8ph"]
+[ext_resource type="Script" uid="uid://d1vsmydst18v1" path="res://Attacks/Scripts/moveto.gd" id="3_sbhw0"]
 
 [node name="Test" type="Node2D" unique_id=1057615370]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600276774]
-position = Vector2(-192, -146)
-texture = ExtResource("1_ynvv1")
+script = ExtResource("1_2emlh")
 
 [node name="Destruct" type="Timer" parent="." unique_id=946728491 node_paths=PackedStringArray("toDestruct")]
 wait_time = 0.8
 one_shot = true
 autostart = true
 script = ExtResource("2_ki8ph")
-toDestruct = NodePath("../Sprite2D")
+toDestruct = NodePath("../MoveTo/Sprite2D")
 metadata/_custom_type_script = "uid://bpcreiakuguqc"
+
+[node name="MoveTo" type="Node2D" parent="." unique_id=2028713921 node_paths=PackedStringArray("target")]
+script = ExtResource("3_sbhw0")
+target = NodePath("..")
+properties = Array[String](["manager", "player"])
+lengthTime = 0.7
+metadata/_custom_type_script = "uid://d1vsmydst18v1"
+
+[node name="Sprite2D" type="Sprite2D" parent="MoveTo" unique_id=1600276774]
+position = Vector2(-192, -146)
+texture = ExtResource("1_ynvv1")

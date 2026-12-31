@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dt2434lf832qm"]
 
 [ext_resource type="Texture2D" uid="uid://bm1vb71yu5pxy" path="res://icon.svg" id="1_1d8uf"]
+[ext_resource type="Script" uid="uid://pql80px1ov5i" path="res://Attacks/Scenes/attackscene.gd" id="1_vlkkt"]
 [ext_resource type="Script" uid="uid://bpcreiakuguqc" path="res://Attacks/Scripts/destruct.gd" id="2_mu0h1"]
 
 [node name="Test" type="Node2D" unique_id=1057615370]
+script = ExtResource("1_vlkkt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600276774]
 position = Vector2(210, 106)
