@@ -20,7 +20,7 @@ toDestruct = NodePath("..")
 metadata/_custom_type_script = "uid://bpcreiakuguqc"
 
 [node name="MoveTo" type="Node2D" parent="." unique_id=2028713921 node_paths=PackedStringArray("attack", "targetNode")]
-position = Vector2(33.187515, -11.25469)
+position = Vector2(-220.188, -149.745)
 script = ExtResource("3_2emlh")
 attack = NodePath("..")
 targetType = 1
@@ -28,5 +28,4 @@ targetNode = NodePath("../Target")
 moveSpeed = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="MoveTo" unique_id=1600276774]
-position = Vector2(-220.18752, -149.7453)
 texture = ExtResource("1_ynvv1")
